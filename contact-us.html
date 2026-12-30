@@ -1023,7 +1023,10 @@ html, body { overflow-x: clip; }
 
 
 
-    <form action="#" method="POST">
+    <form action="https://api.web3forms.com/submit" method="POST">
+     <input type="hidden" name="access_key" value="a773acca-31ae-42fa-b0db-5c4e24257a86">
+     <input type="hidden" name="subject" value="New Project Inquiry – Syora Website">
+     <input type="hidden" name="from_name" value="Syora Website">
 
      <div class="rw">
 
@@ -1031,7 +1034,7 @@ html, body { overflow-x: clip; }
 
        <label class="fl">Your Full Name</label>
 
-       <input type="text" class="fi" placeholder="e.g. Vikramaditya Singh" required>
+       <input type="text" name="name" class="fi" placeholder="e.g. Vikramaditya Singh" required>
 
       </div>
 
@@ -1039,7 +1042,7 @@ html, body { overflow-x: clip; }
 
        <label class="fl">Phone Number (10 Digits)</label>
 
-       <input type="tel" class="fi" placeholder="e.g. 9876543210" required>
+       <input type="tel" name="phone" class="fi" placeholder="e.g. 9876543210" required>
 
       </div>
 
@@ -1047,21 +1050,33 @@ html, body { overflow-x: clip; }
 
 
 
-     <div class="fg">
+     <div class="rw">
 
-      <label class="fl">Project Type</label>
+      <div class="fg">
 
-      <select class="fs">
+       <label class="fl">Email Address</label>
 
-       <option value="residential">Residential Luxury Interior</option>
+       <input type="email" name="email" class="fi" placeholder="e.g. you@example.com" required>
 
-       <option value="commercial">Commercial Suite / Office</option>
+      </div>
 
-       <option value="turnkey">Turnkey Villa Construction</option>
+      <div class="fg">
 
-       <option value="application">High-Spec Application Works</option>
+       <label class="fl">Project Type</label>
 
-      </select>
+       <select name="project_type" class="fs">
+
+        <option value="Residential Luxury Interior">Residential Luxury Interior</option>
+
+        <option value="Commercial Suite / Office">Commercial Suite / Office</option>
+
+        <option value="Turnkey Villa Construction">Turnkey Villa Construction</option>
+
+        <option value="High-Spec Application Works">High-Spec Application Works</option>
+
+       </select>
+
+      </div>
 
      </div>
 
@@ -1071,7 +1086,7 @@ html, body { overflow-x: clip; }
 
       <label class="fl">Project Location in Lucknow</label>
 
-      <input type="text" class="fi" placeholder="e.g. Gomti Nagar / Sushant Golf City">
+      <input type="text" name="location" class="fi" placeholder="e.g. Gomti Nagar / Sushant Golf City">
 
      </div>
 
@@ -1081,7 +1096,7 @@ html, body { overflow-x: clip; }
 
       <label class="fl">Brief Space Requirements</label>
 
-      <textarea class="ft" placeholder="Number of bedrooms, tentative sq.ft, timeline requirements..."></textarea>
+      <textarea name="message" class="ft" placeholder="Number of bedrooms, tentative sq.ft, timeline requirements..." required></textarea>
 
      </div>
 
