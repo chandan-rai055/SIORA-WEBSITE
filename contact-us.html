@@ -1023,87 +1023,20 @@ html, body { overflow-x: clip; }
 
 
 
+    <style>
+      .sx form{display:flex;flex-direction:column;gap:14px}
+      .sx form input:not([type="hidden"]),.sx form textarea{width:100%;padding:13px 16px;border:1px solid #E2D9CB;background:#FDFCFA;font-family:inherit;font-size:14px;color:#1a1a1a;box-sizing:border-box;outline:none;transition:border-color .25s}
+      .sx form input:not([type="hidden"]):focus,.sx form textarea:focus{border-color:#A98A62}
+      .sx form textarea{min-height:140px;resize:vertical}
+      .sx form button[type="submit"]{padding:15px 28px;border:0;background:#A98A62;color:#fff;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background .25s}
+      .sx form button[type="submit"]:hover{background:#8C7353}
+    </style>
     <form action="https://api.web3forms.com/submit" method="POST">
-     <input type="hidden" name="access_key" value="a773acca-31ae-42fa-b0db-5c4e24257a86">
-     <input type="hidden" name="subject" value="New Project Inquiry – Syora Website">
-     <input type="hidden" name="from_name" value="Syora Website">
-
-     <div class="rw">
-
-      <div class="fg">
-
-       <label class="fl">Your Full Name</label>
-
-       <input type="text" name="name" class="fi" placeholder="e.g. Vikramaditya Singh" required>
-
-      </div>
-
-      <div class="fg">
-
-       <label class="fl">Phone Number (10 Digits)</label>
-
-       <input type="tel" name="phone" class="fi" placeholder="e.g. 9876543210" required>
-
-      </div>
-
-     </div>
-
-
-
-     <div class="rw">
-
-      <div class="fg">
-
-       <label class="fl">Email Address</label>
-
-       <input type="email" name="email" class="fi" placeholder="e.g. you@example.com" required>
-
-      </div>
-
-      <div class="fg">
-
-       <label class="fl">Project Type</label>
-
-       <select name="project_type" class="fs">
-
-        <option value="Residential Luxury Interior">Residential Luxury Interior</option>
-
-        <option value="Commercial Suite / Office">Commercial Suite / Office</option>
-
-        <option value="Turnkey Villa Construction">Turnkey Villa Construction</option>
-
-        <option value="High-Spec Application Works">High-Spec Application Works</option>
-
-       </select>
-
-      </div>
-
-     </div>
-
-
-
-     <div class="fg">
-
-      <label class="fl">Project Location in Lucknow</label>
-
-      <input type="text" name="location" class="fi" placeholder="e.g. Gomti Nagar / Sushant Golf City">
-
-     </div>
-
-
-
-     <div class="fg">
-
-      <label class="fl">Brief Space Requirements</label>
-
-      <textarea name="message" class="ft" placeholder="Number of bedrooms, tentative sq.ft, timeline requirements..." required></textarea>
-
-     </div>
-
-
-
-     <button type="submit" class="sm">Submit Project Request <span class="a">&rarr;</span></button>
-
+      <input type="hidden" name="access_key" value="a773acca-31ae-42fa-b0db-5c4e24257a86">
+      <input type="text" name="name" required>
+      <input type="email" name="email" required>
+      <textarea name="message" required></textarea>
+      <button type="submit">Submit</button>
     </form>
 
    </div>
@@ -1134,58 +1067,6 @@ setTimeout(function(){c.forEach(function(e){e.classList.add('in')})},2500);
 
 })();
 
-</script>
-<script>
-(function(){
-  var form = document.querySelector('.sx form');
-  if(!form) return;
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-    var btn = form.querySelector('button[type="submit"]');
-    var old = btn.innerHTML;
-    var oldNote = form.querySelector('.form-status-note');
-    if(oldNote) oldNote.remove();
-
-    btn.innerHTML = 'Sending...';
-    btn.disabled = true;
-
-    var formData = new FormData(form);
-    fetch(form.action, {
-      method: 'POST',
-      body: formData,
-      headers: { 'Accept': 'application/json' }
-    })
-    .then(function(res){ return res.json().then(function(data){ return { ok: res.ok, data: data }; }); })
-    .then(function(result){
-      var note = document.createElement('p');
-      note.className = 'form-status-note';
-      if(result.ok && result.data && result.data.success){
-        btn.innerHTML = 'Request Received &#10003;';
-        btn.style.background = '#2E7D32';
-        note.style.cssText = 'margin-top:14px;padding:12px 16px;background:#F3F8F3;border-left:3px solid #2E7D32;color:#2E7D32;font-size:14px;';
-        note.textContent = 'Thank you! Our studio team in Gomti Nagar will contact you shortly. For immediate help, call +91 77550 50797 or message us on WhatsApp.';
-        form.appendChild(note);
-        form.reset();
-        setTimeout(function(){
-          btn.innerHTML = old;
-          btn.style.background = '';
-          btn.disabled = false;
-        }, 5000);
-      } else {
-        throw new Error((result.data && result.data.message) || 'Submission failed');
-      }
-    })
-    .catch(function(){
-      var note = document.createElement('p');
-      note.className = 'form-status-note';
-      note.style.cssText = 'margin-top:14px;padding:12px 16px;background:#FDF2F2;border-left:3px solid #C62828;color:#C62828;font-size:14px;';
-      note.textContent = 'Sorry, something went wrong while sending your request. Please try again or call +91 77550 50797.';
-      form.appendChild(note);
-      btn.innerHTML = old;
-      btn.disabled = false;
-    });
-  });
-})();
 </script>
 
 
